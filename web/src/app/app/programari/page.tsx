@@ -70,7 +70,7 @@ export default async function Bookings({ searchParams }: PageProps<"/app/program
                     <td><strong style={{ fontWeight: 600 }}>{r.patient_name}</strong><br /><a className={`${s.muted} num`} href={`tel:${r.patient_phone.replace(/\s/g, "")}`}>{r.patient_phone}</a></td>
                     <td>{r.service}</td>
                     <td>{name(r.staff_id)}</td>
-                    <td>{r.source === "chat" ? <span className={`${s.pill} ${s.pillAccent}`}>Asistent</span> : <span className={s.pill}>Recepție</span>}</td>
+                    <td>{r.source === "chat" ? <span className={`${s.pill} ${s.pillAccent}`}>Asistent</span> : r.source === "site" ? <span className={`${s.pill} ${s.pillAccent}`}>Online</span> : <span className={s.pill}>Recepție</span>}</td>
                     <td><span className={`${s.pill} ${STATUS[r.status][1]}`}>{STATUS[r.status][0]}</span></td>
                     <td><RowActions id={r.id} status={r.status} /></td>
                   </tr>

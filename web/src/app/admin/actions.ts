@@ -18,7 +18,7 @@ export async function adminCreateClinic(_: Result, f: FormData): Promise<Result>
   const name = String(f.get("name") ?? "").trim(), email = String(f.get("email") ?? "").trim();
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Completează numele clinicii și un email valid pentru administrator." };
   try {
-    const c = await createClinic(db, { name, ownerEmail: email, phone: String(f.get("phone") ?? ""), onboarding: "contract", demo: f.get("demo") === "on" });
+    const c = await createClinic(db, { name, ownerEmail: email, phone: String(f.get("phone") ?? ""), city: String(f.get("city") ?? "").trim(), onboarding: "contract", demo: f.get("demo") === "on" });
     revalidatePath("/admin");
     return { ok: `Clinica a fost creată (vizzo.ro/c/${c.slug}). ${email} poate intra pe /login.` };
   } catch (e) {

@@ -149,3 +149,13 @@ export const phoneKey = (s: string) => s.replace(/\D/g, "").slice(-9);
 export const phoneOk = (s: string) => /^(\+?40|0)\d{9}$/.test(s.replace(/[\s.()-]/g, ""));
 export const textOk = (s: unknown, max = 100): s is string =>
   typeof s === "string" && s.trim().length > 0 && s.length <= max;
+
+/** „azi, 14:00” / „mâine, 10:00” / „joi 17.12, 09:00”, relativ la ora clinicii. */
+export function whenLabel(at: string, now = clinicNow()) {
+  const day = at.slice(0, 10), time = at.slice(11);
+  const d0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const diff = Math.round((Date.parse(day + "T00:00Z") - d0) / 864e5);
+  if (diff === 0) return `azi, ${time}`;
+  if (diff === 1) return `mâine, ${time}`;
+  return `${DAY_NAMES[new Date(day + "T12:00Z").getUTCDay()]} ${day.slice(8)}.${day.slice(5, 7)}, ${time}`;
+}

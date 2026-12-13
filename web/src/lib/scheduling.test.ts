@@ -1,7 +1,7 @@
 // Rulează: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { freeSlots, parseActions, buildPrompt, clinicNow, staffByCode, staffCode, phoneOk, phoneKey, parseRange, type Staff } from "./scheduling.ts";
+import { freeSlots, parseActions, buildPrompt, clinicNow, staffByCode, staffCode, phoneOk, phoneKey, parseRange, whenLabel, type Staff } from "./scheduling.ts";
 
 const ionescu: Staff = { id: "a", name: "Dr. Ionescu", role: "consultații", location_id: "L1", active: true, hours: { lu: "09:00-12:00", ma: "09:00-12:00" } };
 const marin: Staff = { id: "b", name: "Dr. Marin", role: "detartraj", location_id: "L1", active: true, hours: { lu: "13:00-15:00" } };
@@ -67,4 +67,11 @@ test("telefon: format românesc", () => {
 test("telefon: același pacient indiferent de format", () => {
   assert.equal(phoneKey("0722 111 222"), phoneKey("+40 722-111-222"));
   assert.equal(phoneKey("0722111222"), "722111222");
+});
+
+test("etichete de timp pentru pacienți: azi, mâine, ziua săptămânii", () => {
+  const now = new Date(Date.UTC(2027, 0, 4, 20, 0)); // luni seara
+  assert.equal(whenLabel("2027-01-04 21:00", now), "azi, 21:00");
+  assert.equal(whenLabel("2027-01-05 10:00", now), "mâine, 10:00");
+  assert.equal(whenLabel("2027-01-07 09:00", now), "joi 07.01, 09:00");
 });

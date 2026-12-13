@@ -4,8 +4,9 @@ import Script from "next/script";
 import { notFound } from "next/navigation";
 import { supabaseService } from "@/lib/supabase/server";
 import { loadBundle } from "@/lib/data";
-import { WEEK_ORDER } from "@/lib/scheduling";
+import { clinicNow, freeSlots, WEEK_ORDER } from "@/lib/scheduling";
 import { OpenChat } from "./OpenChat";
+import { BookingPicker } from "./BookingPicker";
 import s from "./clinic.module.css";
 
 const DAY: Record<string, string> = { lu: "Luni", ma: "Marți", mi: "Miercuri", jo: "Joi", vi: "Vineri", sa: "Sâmbătă", du: "Duminică" };
@@ -27,6 +28,7 @@ export default async function ClinicPage({ params }: PageProps<"/c/[slug]">) {
   const b = await get(slug);
   if (!b) notFound();
   const { clinic, locations, staff, services } = b;
+  const slots = freeSlots(clinic, staff, b.booked, b.timeOff, clinicNow(), clinic.booking_days).slice(0, 300);
   return (
     <div className={s.page} style={{ ["--brand" as string]: clinic.accent }}>
       <header className={`container ${s.top}`}>
@@ -38,10 +40,17 @@ export default async function ClinicPage({ params }: PageProps<"/c/[slug]">) {
           <p className={s.kind}>{clinic.kind}</p>
           <h1 className={s.title}>{clinic.tagline || clinic.name}</h1>
           <div className={s.actions}>
+            <a className="btn btn-accent" style={{ background: "var(--brand)" }} href="#programare">Alege o oră</a>
             <OpenChat />
-            {clinic.phone && <a className="btn btn-ghost" href={`tel:${clinic.phone.replace(/\s/g, "")}`}>Sună la clinică</a>}
           </div>
-          <p className={s.hint}>Asistentul virtual vă arată orele libere și vă programează pe loc, la orice oră.</p>
+          <p className={s.hint}>Programare online la orice oră. Pentru întrebări, asistentul virtual vă răspunde imediat.</p>
+        </section>
+
+        <section id="programare" className={`container ${s.block}`} aria-labelledby="pg">
+          <h2 id="pg" className={s.h2}>Programează‑te online</h2>
+          <BookingPicker slug={slug} slots={slots.map((x) => ({ staffId: x.staff_id, at: x.starts_at }))}
+            staff={staff.filter((m) => m.active).map((m) => ({ id: m.id, name: m.name, role: m.role }))}
+            services={services.map((x) => x.name)} siteUrl={process.env.NEXT_PUBLIC_SITE_URL || ""} />
         </section>
 
         {services.length > 0 && (

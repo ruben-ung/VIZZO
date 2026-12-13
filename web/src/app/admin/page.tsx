@@ -45,6 +45,7 @@ export default async function Admin() {
               <label className="field"><span>Numele clinicii</span><input className="input" name="name" required placeholder="Clinica Dentară Zâmbet" /></label>
               <label className="field"><span>Emailul administratorului</span><input className="input" type="email" name="email" required placeholder="dr.popescu@clinica.ro" /></label>
               <label className="field"><span>Telefon clinică</span><input className="input" name="phone" type="tel" /></label>
+              <label className="field"><span>Orașul</span><input className="input" name="city" placeholder="ex. Cluj-Napoca" /></label>
             </div>
             <label style={{ display: "flex", gap: 8, alignItems: "center", minHeight: 44 }}><input type="checkbox" name="demo" style={{ width: 20, height: 20 }} /> Încarcă date exemplu (2 medici, servicii stomatologice), bun pentru o demonstrație</label>
           </SaveForm>

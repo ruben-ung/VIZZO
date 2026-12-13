@@ -115,6 +115,7 @@ export async function saveClinic(_: Result, f: FormData): Promise<Result> {
     greeting: str(f, "greeting") || c.clinic.greeting, accent: /^#[0-9a-f]{6}$/i.test(accent) ? accent : c.clinic.accent,
     slot_minutes: Number(str(f, "slot_minutes")) || 60, booking_days: Math.min(60, Math.max(1, Number(str(f, "booking_days")) || 14)),
     faq, rules,
+    city: str(f, "city").slice(0, 60), listed: f.get("listed") === "on",
     review_url: /^https:\/\/\S+$/.test(str(f, "review_url")) ? str(f, "review_url") : "",
   }).eq("id", c.clinic.id);
   if (error) return { error: "Nu am putut salva. Verifică câmpurile și încearcă din nou." };

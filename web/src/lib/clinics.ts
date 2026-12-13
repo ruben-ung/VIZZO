@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const slugify = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "clinica";
+  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "clinica";
 
 const RULES = [
   "Nu da sfaturi medicale, diagnostice sau recomandări de medicamente. Pentru durere puternică recomandă să sune la clinică; pentru urgențe grave, 112.",
@@ -14,12 +14,12 @@ const FAQ = [
 const WEEK = { lu: "09:00-17:00", ma: "09:00-17:00", mi: "09:00-17:00", jo: "09:00-17:00", vi: "09:00-15:00", sa: null, du: null };
 
 /** Creează clinica + administratorul ei. Cu `demo`, adaugă o locație, 2 medici și servicii de exemplu (pentru prezentări). */
-export async function createClinic(db: SupabaseClient, o: { name: string; ownerEmail: string; phone?: string; kind?: string; onboarding: "contract" | "self_serve"; demo?: boolean }) {
+export async function createClinic(db: SupabaseClient, o: { name: string; ownerEmail: string; phone?: string; kind?: string; city?: string; onboarding: "contract" | "self_serve"; demo?: boolean }) {
   let slug = slugify(o.name);
   const { data: taken } = await db.from("clinics").select("slug").like("slug", `${slug}%`);
   if (taken?.some((t) => t.slug === slug)) slug = `${slug}-${(taken?.length ?? 0) + 1}`;
   const { data: clinic, error } = await db.from("clinics").insert({
-    name: o.name, slug, kind: o.kind || "clinică stomatologică", phone: o.phone || "", email: o.ownerEmail,
+    name: o.name, slug, city: o.city || "", kind: o.kind || "clinică stomatologică", phone: o.phone || "", email: o.ownerEmail,
     onboarding: o.onboarding, status: "trial", rules: RULES, faq: FAQ,
     greeting: `Bună ziua! Sunt asistentul virtual de la ${o.name}. Vă spun programul, prețurile sau vă fac o programare.`,
   }).select().single();

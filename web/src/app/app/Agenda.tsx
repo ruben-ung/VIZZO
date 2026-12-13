@@ -16,7 +16,7 @@ type StaffCol = { id: string; name: string; role: string; off: boolean; location
 type History = Record<string, { visits: number; noShows: number }>;
 type MoveSlot = { staffId: string; at: string; doctor: string };
 
-const SOURCE = { chat: "Asistent", reception: "Recepție", site: "Site" } as const;
+const SOURCE = { chat: "Asistent", reception: "Recepție", site: "Online" } as const;
 const STATUS = { active: "Programat", done: "A venit", no_show: "Nu a venit", cancelled: "Anulat" } as const;
 
 export function Agenda({ staff, times, grid, services, nowRow, history, moveSlots }: {

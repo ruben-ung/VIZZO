@@ -37,6 +37,7 @@ export default async function ClinicSettings({ searchParams }: PageProps<"/app/c
             <label className="field"><span>Numele clinicii</span><input className="input" name="name" defaultValue={c.clinic.name} required /></label>
             <label className="field"><span>Tipul</span><input className="input" name="kind" defaultValue={c.clinic.kind} placeholder="clinică stomatologică" /></label>
             <label className="field"><span>Telefon</span><input className="input" name="phone" defaultValue={c.clinic.phone} type="tel" /></label>
+            <label className="field"><span>Orașul</span><input className="input" name="city" defaultValue={c.clinic.city} placeholder="ex. Cluj-Napoca" /></label>
             <label className="field"><span>Email</span><input className="input" name="email" defaultValue={c.clinic.email} type="email" /></label>
           </div>
           <label className="field"><span>O frază despre clinică</span><input className="input" name="tagline" defaultValue={c.clinic.tagline} placeholder="Stomatologie fără grabă, în două locații din Cluj." /><small>Apare pe pagina clinicii.</small></label>
@@ -51,6 +52,7 @@ export default async function ClinicSettings({ searchParams }: PageProps<"/app/c
             <label className="field"><span>Link pentru recenzii Google <small>(opțional)</small></span><input className="input" name="review_url" type="url" defaultValue={c.clinic.review_url} placeholder="https://g.page/r/…/review" /><small>Dacă îl completezi, pacienții care au venit primesc a doua zi un SMS cu rugămintea de a lăsa o recenzie.</small></label>
             <label className="field"><span>Culoarea clinicii (pentru chat)</span><input className="input" name="accent" type="color" defaultValue={c.clinic.accent} style={{ padding: 4, height: 48 }} /></label>
           </div>
+          <label className={f.check}><input type="checkbox" name="listed" defaultChecked={c.clinic.listed} /> Clinica apare în căutarea Vizzo, unde pacienții se pot programa direct</label>
           <input type="hidden" name="faq" value={c.clinic.faq.map((x) => `${x.q}\n${x.a}`).join("\n\n")} />
           <input type="hidden" name="rules" value={c.clinic.rules.join("\n")} />
         </SaveForm>
@@ -58,7 +60,8 @@ export default async function ClinicSettings({ searchParams }: PageProps<"/app/c
 
       {tab === "intrebari" && (
         <SaveForm action={saveClinic} className={`${s.panel} ${s.panelPad} ${f.form}`}>
-          {(["name", "kind", "phone", "email", "tagline", "greeting", "accent", "slot_minutes", "booking_days", "review_url"] as const).map((k) => <input key={k} type="hidden" name={k} value={String(c.clinic[k])} />)}
+          {(["name", "kind", "phone", "email", "tagline", "greeting", "accent", "slot_minutes", "booking_days", "review_url", "city"] as const).map((k) => <input key={k} type="hidden" name={k} value={String(c.clinic[k])} />)}
+          {c.clinic.listed && <input type="hidden" name="listed" value="on" />}
           <label className="field"><span>Întrebări frecvente</span>
             <textarea className="input" name="faq" rows={14} defaultValue={c.clinic.faq.map((x) => `${x.q}\n${x.a}`).join("\n\n")} />
             <small>Întrebarea pe un rând, răspunsul pe rândul următor, apoi un rând gol între întrebări.</small>

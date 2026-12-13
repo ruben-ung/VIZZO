@@ -5,7 +5,7 @@ import { supabaseUser } from "./supabase/server";
 import type { Booked, Clinic, Location, Service, Staff, TimeOff } from "./scheduling";
 
 export type ClinicRow = Clinic & {
-  tagline: string; greeting: string; review_url: string; accent: string; status: string; plan: string; onboarding: string;
+  tagline: string; greeting: string; review_url: string; city: string; listed: boolean; accent: string; status: string; plan: string; onboarding: string;
   stripe_customer_id: string | null; stripe_subscription_id: string | null; created_at: string;
 };
 export type Bundle = { clinic: ClinicRow; locations: Location[]; staff: Staff[]; services: Service[]; timeOff: TimeOff[]; booked: Booked[] };

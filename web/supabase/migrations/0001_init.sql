@@ -139,9 +139,9 @@ end $$;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.claim_invites();
 
 -- Pentru cei invitați care aveau deja cont: leagă invitația la prima intrare în aplicație.
-create function public.claim_my_invites() returns void language sql security definer set search_path = public as $
-  update members set user_id = auth.uid() where user_id is null and lower(email) = lower(auth.jwt() ->> email)
-$;
+create function public.claim_my_invites() returns void language sql security definer set search_path = public as $$
+  update members set user_id = auth.uid() where user_id is null and lower(email) = lower(auth.jwt() ->> 'email')
+$$;
 
 -- ── Securitate (RLS): fiecare utilizator vede doar clinicile lui; adminii platformei văd tot.
 -- Chatul public și webhook-urile folosesc cheia service_role pe server și ocolesc RLS.

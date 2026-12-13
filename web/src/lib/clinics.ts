@@ -21,7 +21,7 @@ export async function createClinic(db: SupabaseClient, o: { name: string; ownerE
   const { data: clinic, error } = await db.from("clinics").insert({
     name: o.name, slug, kind: o.kind || "clinică stomatologică", phone: o.phone || "", email: o.ownerEmail,
     onboarding: o.onboarding, status: "trial", rules: RULES, faq: FAQ,
-    greeting: `Bună ziua! Sunt asistentul virtual al ${o.name}. Vă spun programul, prețurile sau vă fac o programare.`,
+    greeting: `Bună ziua! Sunt asistentul virtual de la ${o.name}. Vă spun programul, prețurile sau vă fac o programare.`,
   }).select().single();
   if (error) throw error;
   const { error: mErr } = await db.from("members").insert({ clinic_id: clinic.id, email: o.ownerEmail.toLowerCase(), role: "owner" });

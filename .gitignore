@@ -1,0 +1,8 @@
+# Fișiere de lucru ale instrumentului de design (capturi, descărcări, randări intermediare)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/worlds/
+.impeccable/build/
+.impeccable/config.local.json
+.impeccable/decision-payload.json
+web/.impeccable/

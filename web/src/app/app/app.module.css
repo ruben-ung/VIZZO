@@ -1,0 +1,50 @@
+/* Shell-ul aplicației: șină închisă la culoare (cerneală), zonă de lucru deschisă. */
+.shell { min-height: 100dvh; display: grid; grid-template-columns: 264px 1fr; background: var(--ground-2); }
+.rail { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5) var(--s-3); background: var(--ink); color: #e9eae4; overflow-y: auto; }
+.brand { padding: 0 var(--s-3); }
+.clinicName { padding: 0 var(--s-3); color: #b9bbb2; }
+.switch { display: flex; gap: var(--s-2); padding: 0 var(--s-2); }
+.select { flex: 1; min-width: 0; min-height: 40px; background: #23251f; color: #fff; border: 1px solid #3a3c35; border-radius: 8px; padding: 0 8px; }
+.switchBtn { min-height: 40px; border: 1px solid #3a3c35; background: none; color: #e9eae4; border-radius: 8px; padding: 0 10px; cursor: pointer; }
+.nav { display: grid; gap: 2px; margin-top: var(--s-2); }
+.navItem { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; padding: 0 var(--s-3); border-radius: 8px; text-decoration: none; color: #c9cbc3; transition: background-color .15s, color .15s; }
+.navItem:hover { background: #1f211b; color: #fff; }
+.navItem[aria-current="page"] { background: #262821; color: #fff; box-shadow: inset 2px 0 0 #5fc79c; }
+.badge { margin-left: auto; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: #5fc79c; color: var(--ink); font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.me { margin-top: auto; padding: var(--s-4) var(--s-3) 0; border-top: 1px solid #2c2e28; display: grid; gap: var(--s-2); color: #9fa298; overflow-wrap: anywhere; }
+.logout { background: none; border: 0; padding: 0; color: #e9eae4; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.main { min-width: 0; padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 48px) var(--s-8); }
+.banner { margin-bottom: var(--s-5); }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: var(--s-3) var(--s-4); gap: var(--s-3); }
+  .clinicName, .me { display: none; }
+  .switch { order: 2; }
+  .nav { order: 3; width: 100%; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; margin: 0; padding-bottom: 4px; }
+  .navItem { white-space: nowrap; }
+}
+
+/* ── Elemente comune paginilor din aplicație ── */
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+.title { font-size: clamp(30px, 3.4vw, 44px); }
+.sub { color: var(--ink-2); margin-top: var(--s-2); max-width: 65ch; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-panel); }
+.panelPad { padding: clamp(16px, 2.4vw, 28px); }
+.section + .section { margin-top: var(--s-7); }
+.h2 { font-size: 24px; margin-bottom: var(--s-4); }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 500; color: var(--ink-2); padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.table td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table tr:last-child td { border-bottom: 0; }
+.tableWrap { overflow-x: auto; }
+.empty { padding: var(--s-8) var(--s-5); text-align: center; color: var(--ink-2); display: grid; gap: var(--s-3); justify-items: center; }
+.empty strong { color: var(--ink); font-size: 20px; font-family: var(--font-head); }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 14px; background: var(--ground-2); color: var(--ink-2); white-space: nowrap; }
+.pillAccent { background: var(--accent-wash); color: var(--accent-strong); }
+.pillWarn { background: var(--warn-wash); color: var(--warn); }
+.pillDanger { background: var(--danger-wash); color: var(--danger); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-4); }
+.muted { color: var(--ink-2); }
+@media print { .rail, .banner { display: none !important; } .shell { display: block; background: #fff; } .main { padding: 0; } }

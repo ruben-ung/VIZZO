@@ -1,0 +1,14 @@
+.page { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; padding-top: clamp(48px, 8vw, 112px); }
+.title { font-size: clamp(40px, 5.4vw, 76px); }
+.lead { font-size: 20px; color: var(--ink-2); margin-top: var(--s-5); max-width: 40ch; }
+.steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.steps li { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 18px; }
+.steps span { font: 700 24px/1 var(--font-head); }
+.card { background: var(--surface); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); padding: clamp(20px, 3vw, 40px); }
+.form { display: grid; gap: var(--s-4); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.trap { position: absolute; left: -9999px; }
+.fine { color: var(--ink-2); }
+.done { padding: var(--s-5); display: grid; gap: var(--s-2); }
+@media (max-width: 880px) { .page { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .steps li { grid-template-columns: 48px 1fr; } }

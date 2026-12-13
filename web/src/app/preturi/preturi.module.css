@@ -1,0 +1,22 @@
+.hero { padding: clamp(56px, 9vw, 128px) 0 var(--s-7); max-width: 900px; }
+.title { font-size: clamp(40px, 6vw, 88px); }
+.lead { font-size: 20px; color: var(--ink-2); margin-top: var(--s-5); }
+.plan { display: grid; grid-template-columns: 420px 1fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+.price { position: sticky; top: var(--s-5); background: var(--surface); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); padding: clamp(24px, 3vw, 40px); display: grid; gap: var(--s-5); }
+.label { color: var(--ink-2); }
+.amount { font: 700 clamp(44px, 5vw, 64px)/1 var(--font-head); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.amount span { font: 500 18px/1 var(--font-sans); letter-spacing: 0; color: var(--ink-2); }
+.note { color: var(--ink-2); }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.list li { display: grid; grid-template-columns: 72px 1fr; gap: var(--s-4); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+.list li > span { font: 700 28px/1 var(--font-head); }
+.list strong { font-size: 20px; font-weight: 600; }
+.list p { color: var(--ink-2); margin-top: 4px; max-width: 56ch; }
+.faq { margin-top: var(--s-9); display: grid; grid-template-columns: 420px 1fr; gap: clamp(24px, 5vw, 80px); }
+.h2 { font-size: clamp(32px, 4vw, 48px); }
+.faq dl { margin: 0; border-top: 1px solid var(--ink); }
+.faq dl div { padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+.faq dt { font-weight: 600; font-size: 20px; }
+.faq dd { margin: 6px 0 0; color: var(--ink-2); max-width: 60ch; }
+@media (max-width: 960px) { .plan, .faq { grid-template-columns: 1fr; } .price { position: static; } }
+@media (max-width: 600px) { .list li { grid-template-columns: 48px 1fr; } }

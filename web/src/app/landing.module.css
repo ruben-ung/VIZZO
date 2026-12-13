@@ -1,0 +1,111 @@
+/* Pagina principală. Primul ecran urmează macheta aprobată (comp-3), măsurată pe 1536px:
+   titlu 3 rânduri ~79px, panou alb cu 3 rânduri numerotate, ilustrația pe dreapta, până la marginea ecranului. */
+
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 54%); align-items: center; min-height: min(780px, calc(100dvh - 110px)); padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 4vw, 56px) max(var(--gutter), calc((100vw - 1314px) / 2 + clamp(20px, 2.6vw, 48px))); overflow: hidden; }
+.heroCopy { position: relative; z-index: 1; display: grid; gap: clamp(28px, 3vw, 40px); }
+.title { font-size: clamp(44px, 5.15vw, 80px); line-height: 1.02; max-width: 6.6em; }
+.rows { list-style: none; margin: 0 0 0 calc(-1 * clamp(20px, 2.6vw, 40px)); padding: var(--s-2) clamp(20px, 2.6vw, 40px); background: var(--surface); border-radius: 20px; box-shadow: 0 1px 2px rgb(15 16 13 / .03), 0 18px 40px -24px rgb(15 16 13 / .18); max-width: 640px; }
+.rows li { display: flex; align-items: baseline; gap: clamp(14px, 1.6vw, 24px); padding: clamp(14px, 1.6vw, 22px) 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 500; white-space: nowrap; }
+.rows li + li { border-top: 1px solid var(--rule); }
+.n { font: 700 1.1em/1 var(--font-head); min-width: 1.6em; }
+.rowText { flex: 1; }
+.tag { color: var(--ink-2); font-weight: 400; white-space: nowrap; }
+.rows .tag { color: var(--ink); font-weight: 500; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.art { position: relative; align-self: stretch; display: flex; align-items: center; margin: -2vw -4vw -2vw -1vw; }
+.art img { width: 112%; max-width: none; height: auto; mix-blend-mode: multiply; }
+
+/* Panoul de produs */
+.proof { padding: clamp(72px, 9vw, 140px) 0 0; }
+.proofHead { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.h2 { font-size: clamp(32px, 3.6vw, 56px); }
+.lead { color: var(--ink-2); font-size: clamp(18px, 1.3vw, 20px); max-width: 48ch; }
+.caption { color: var(--ink-2); margin-top: var(--s-4); }
+.muted { color: var(--ink-2); }
+
+.demo { position: relative; display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: clamp(16px, 2vw, 28px); padding: clamp(16px, 2.4vw, 32px); background: var(--ground-2); border: 1px solid var(--rule); border-radius: 24px; }
+.chat { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-panel); }
+.chatHead { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+.chatHead div { display: grid; }
+.chatHead span:not(.chatMark) { color: var(--ink-2); }
+.chatMark { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.chatLog { display: grid; gap: 10px; padding: 16px; background: var(--ground-2); flex: 1; align-content: start; }
+.time { justify-self: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.user, .bot { padding: 10px 14px; border-radius: 14px; max-width: 90%; }
+.user { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.bot { justify-self: start; background: var(--surface); border: 1px solid var(--rule); border-bottom-left-radius: 4px; display: grid; gap: 10px; }
+.confirm { background: var(--accent-wash); border-color: transparent; color: var(--accent-strong); font-weight: 500; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips span { min-height: 40px; min-width: 72px; display: inline-grid; place-items: center; border: 1px solid var(--rule-strong); border-radius: 20px; font-variant-numeric: tabular-nums; }
+.chips span[data-pick] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.cal { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-panel); min-width: 0; }
+.calHead { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--rule); }
+.calHead strong { font: 700 22px/1 var(--font-head); }
+.calHead > span { color: var(--ink-2); }
+.calGrid { display: grid; }
+.calRow { display: grid; grid-template-columns: 64px repeat(3, minmax(0, 1fr)); }
+.calRow + .calRow { border-top: 1px solid var(--rule); }
+.calDoc { padding: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calTime { padding: 12px 0 0 14px; color: var(--ink-2); }
+.calCell { min-height: 76px; padding: 6px; border-left: 1px solid var(--rule); }
+.appt { display: grid; align-content: start; gap: 2px; height: 100%; padding: 8px 10px; border-radius: 8px; background: var(--ground-2); border: 1px solid var(--rule); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.apptNew { background: var(--accent-wash); border-color: #b9d8c8; font-weight: 600; }
+.apptNew em { font-style: normal; font-weight: 500; color: var(--accent-strong); }
+.ticket { position: absolute; z-index: 5; visibility: hidden; box-shadow: 0 16px 32px -12px rgb(15 16 13 / .35); pointer-events: none; }
+
+/* Secțiuni cu titlu în stânga și rânduri numerotate în dreapta */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 80px); padding-top: clamp(80px, 10vw, 160px); }
+.steps, .for { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.steps li { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--s-4); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.steps .n { font-size: 26px; }
+.steps h3 { font-size: clamp(22px, 2vw, 28px); }
+.steps p { color: var(--ink-2); margin-top: 6px; max-width: 52ch; }
+.for li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; }
+.honest { margin-top: var(--s-6); padding: var(--s-5); background: var(--surface); border-radius: var(--r-panel); }
+.honest h3 { font-size: 22px; margin-bottom: var(--s-2); }
+.honest p { color: var(--ink-2); max-width: 60ch; }
+.priceRow { display: flex; flex-wrap: wrap; align-items: end; gap: clamp(24px, 4vw, 64px); border-top: 1px solid var(--ink); padding-top: var(--s-5); }
+.amount { font: 700 clamp(40px, 4.4vw, 64px)/1 var(--font-head); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.amount span { font: 500 18px/1 var(--font-sans); color: var(--ink-2); letter-spacing: 0; }
+
+/* Închidere: ora 23:14 folosită ca imagine tipografică */
+.close { margin-top: clamp(96px, 12vw, 180px); background: var(--ink); color: #fff; overflow: hidden; }
+.closeInner { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; padding: clamp(56px, 8vw, 120px) 0; }
+.clock { font: 800 clamp(96px, 17vw, 260px)/.85 var(--font-head); letter-spacing: -0.04em; color: #5fc79c; }
+.closeTitle { font-size: clamp(30px, 3.4vw, 52px); color: #fff; margin-bottom: var(--s-6); max-width: 14em; }
+.close :global(.btn-accent) { background: #fff; color: var(--ink); }
+.close :global(.btn-accent:hover) { background: #e1eee7; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; padding: var(--s-6) var(--gutter) 0; min-height: 0; }
+  .art { margin: var(--s-4) calc(-1 * var(--gutter)) 0; }
+  .art img { width: 100%; }
+  .title { max-width: 9em; }
+  .rows { margin-left: 0; }
+  .proofHead, .split { grid-template-columns: 1fr; }
+  .demo { grid-template-columns: 1fr; }
+  .closeInner { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .rows li { flex-wrap: wrap; gap: 4px 14px; white-space: normal; }
+  .rows .tag { width: 100%; padding-left: calc(1.6em + 14px); color: var(--ink-2); }
+  .steps li { grid-template-columns: 44px 1fr; }
+  .steps li > .tag { grid-column: 2; }
+  .calRow { grid-template-columns: 52px repeat(3, minmax(0, 1fr)); }
+  .calDoc { padding: 10px 6px; }
+  .appt { padding: 6px; }
+}
+
+/* Corecturi după capturile de pe telefon */
+.close { margin-bottom: calc(-1 * var(--s-9)); }
+@media (max-width: 960px) {
+  .proofHead, .split, .closeInner, .demo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .for li { flex-direction: column; gap: 2px; }
+  .for .tag { white-space: normal; }
+  .appt { white-space: normal; line-height: 1.3; }
+  .calCell { min-height: 64px; padding: 4px; }
+  .calDoc { white-space: normal; }
+}

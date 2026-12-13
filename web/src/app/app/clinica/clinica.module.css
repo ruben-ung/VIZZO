@@ -1,0 +1,32 @@
+.tabs { display: flex; gap: var(--s-1); overflow-x: auto; border-bottom: 1px solid var(--rule); margin-bottom: var(--s-5); }
+.tabs a { padding: var(--s-3) var(--s-4); text-decoration: none; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.form { display: grid; gap: var(--s-5); }
+.submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.ok { color: var(--accent-strong); }
+.err { color: var(--danger); }
+.stack { display: grid; gap: var(--s-3); }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3); padding: var(--s-4) var(--s-5); cursor: pointer; }
+.sum strong { font-weight: 600; }
+.hours { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); }
+.hours legend { font-weight: 500; margin-bottom: var(--s-2); }
+.hours legend small { color: var(--ink-2); font-weight: 400; font-size: 16px; }
+.hours label { display: grid; gap: 4px; }
+.hours span { color: var(--ink-2); }
+.check { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; cursor: pointer; }
+.check input { width: 20px; height: 20px; }
+.sub { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--rule); display: grid; gap: var(--s-3); }
+.sub h3 { font-size: 20px; }
+.offList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.offList li { display: flex; align-items: center; gap: var(--s-3); }
+.inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--s-3); align-items: end; }
+.inline > div:last-child { grid-column: 1 / -1; }
+.danger { margin-top: var(--s-5); display: flex; justify-content: flex-end; }
+.svcList { list-style: none; margin: 0; padding: 0; }
+.svcList li { display: flex; align-items: start; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--rule); }
+.svcList li > form { flex: 1; }
+.svcRow { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-3); align-items: end; }
+.svcRow > div:last-child { grid-column: 1 / -1; }
+.locPick { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+@media (max-width: 640px) { .svcRow { grid-template-columns: 1fr; } }

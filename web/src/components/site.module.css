@@ -1,0 +1,19 @@
+/* Antetul din macheta aprobată: bară albă rotunjită, plutind pe fundalul gri. */
+.headerWrap { padding: 28px var(--gutter) 0; position: relative; z-index: 10; }
+.header { width: min(100%, 1314px); display: flex; align-items: center; gap: var(--s-6); min-height: 82px; padding: 0 clamp(20px, 2.6vw, 40px); background: var(--surface); border-radius: 18px; box-shadow: 0 1px 2px rgb(15 16 13 / .04), 0 10px 30px -12px rgb(15 16 13 / .14); }
+.nav { display: flex; gap: clamp(20px, 3.4vw, 64px); margin-left: auto; }
+.nav a { text-decoration: none; font-weight: 600; font-size: 17px; }
+.nav a:hover { text-decoration: underline; }
+.cta { border-radius: 26px; min-height: 52px; padding: 0 28px; }
+@media (max-width: 1000px) { .nav { display: none; } .cta { margin-left: auto; } }
+@media (max-width: 520px) { .headerWrap { padding-top: 12px; } .header { min-height: 64px; padding: 0 16px; gap: 8px; } .cta { min-height: 44px; padding: 0 16px; } .cta { font-size: 16px; } }
+
+.footer { margin-top: var(--s-9); border-top: 1px solid var(--rule); padding: var(--s-8) 0 var(--s-6); }
+.footGrid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--s-6); }
+.footBrand p { color: var(--ink-2); margin-top: var(--s-4); max-width: 34ch; }
+.footGrid nav { display: grid; gap: var(--s-2); align-content: start; }
+.footGrid nav strong { margin-bottom: var(--s-2); }
+.footGrid nav a { color: var(--ink-2); text-decoration: none; }
+.footGrid nav a:hover { color: var(--ink); text-decoration: underline; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--rule); color: var(--ink-2); }
+@media (max-width: 800px) { .footGrid { grid-template-columns: 1fr 1fr; } .footBrand { grid-column: 1 / -1; } }

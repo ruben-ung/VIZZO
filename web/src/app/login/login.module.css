@@ -1,0 +1,8 @@
+.page { min-height: 100dvh; display: grid; place-content: center; gap: var(--s-5); padding: var(--s-7) var(--gutter); }
+.card { width: min(440px, 100%); background: var(--surface); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); padding: clamp(24px, 5vw, 40px); display: grid; gap: var(--s-4); }
+.title { font-size: clamp(28px, 4vw, 34px); margin-top: var(--s-4); }
+.lead { color: var(--ink-2); }
+.form { display: grid; gap: var(--s-4); }
+.or { display: flex; align-items: center; gap: var(--s-3); color: var(--ink-2); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.foot { text-align: center; color: var(--ink-2); }

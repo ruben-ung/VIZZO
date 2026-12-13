@@ -1,10 +1,11 @@
 /* Antetul din macheta aprobată: bară albă rotunjită, plutind pe fundalul gri. */
-.headerWrap { padding: 28px var(--gutter) 0; position: relative; z-index: 10; }
+.headerWrap { padding: clamp(12px, 2.9vw, 45px) var(--gutter) 0; position: relative; z-index: 10; }
 .header { width: min(100%, 1314px); display: flex; align-items: center; gap: var(--s-6); min-height: 82px; padding: 0 clamp(20px, 2.6vw, 40px); background: var(--surface); border-radius: 18px; box-shadow: 0 1px 2px rgb(15 16 13 / .04), 0 10px 30px -12px rgb(15 16 13 / .14); }
-.nav { display: flex; gap: clamp(20px, 3.4vw, 64px); margin-left: auto; }
-.nav a { text-decoration: none; font-weight: 600; font-size: 17px; }
+.nav { flex: 1; display: flex; justify-content: flex-end; padding-right: clamp(16px, 2.6vw, 40px); gap: clamp(24px, 3.6vw, 56px); }
+.nav a { text-decoration: none; font-weight: 600; font-size: clamp(17px, 1.5vw, 23px); }
 .nav a:hover { text-decoration: underline; }
-.cta { border-radius: 26px; min-height: 52px; padding: 0 28px; }
+.cta { border-radius: 28px; min-height: 54px; padding: 0 22px; font-size: clamp(16px, 1.15vw, 18px); }
+.header :global(.logo) { font-size: clamp(30px, 2.8vw, 42px); }
 @media (max-width: 1000px) { .nav { display: none; } .cta { margin-left: auto; } }
 @media (max-width: 520px) { .headerWrap { padding-top: 12px; } .header { min-height: 64px; padding: 0 16px; gap: 8px; } .cta { min-height: 44px; padding: 0 16px; } .cta { font-size: 16px; } }
 

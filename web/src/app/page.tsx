@@ -44,13 +44,9 @@ export default function Home() {
                 <li key={n}><span className={`${s.n} num`}>{n}</span><span className={s.rowText}>{t}</span><span className={s.tag}>— {tag}</span></li>
               ))}
             </ol>
-            <div className={s.ctas}>
-              <Link href="/demo" className="btn btn-primary">Programează o demonstrație</Link>
-              <a href="#cum-functioneaza" className="btn btn-ghost">Vezi cum funcționează</a>
-            </div>
           </div>
           <div className={s.art}>
-            <Image src="/illustrations/receptie-noapte.png" alt="Ilustrație din hârtie tăiată: biroul recepției noaptea, cu clopoțelul, telefonul și calendarul cu ore programate." width={1240} height={1028} priority sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image src="/plates/illustration.png" alt="Ilustrație din hârtie tăiată: biroul recepției noaptea, cu clopoțelul, telefonul și calendarul cu ore programate." width={1240} height={1028} priority sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
         </section>
 

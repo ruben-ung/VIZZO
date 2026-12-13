@@ -33,7 +33,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0; background: var(--ground); color: var(--ink);
+  margin: 0; background: var(--ground) url("/plates/ground.png"); color: var(--ink);
   font: 400 16px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "ss01", "cv11";
 }
@@ -92,7 +92,7 @@ textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
 .notice-err { background: var(--danger-wash); border-color: transparent; color: var(--danger); }
 .notice-warn { background: var(--warn-wash); border-color: transparent; color: var(--warn); }
 
-.logo { font: 800 30px/1 var(--font-head); letter-spacing: -0.02em; text-decoration: none; }
+.logo { font: 800 30px/1 var(--font-head); letter-spacing: -0.02em; flex: none; text-decoration: none; }
 
 .prose { display: grid; gap: var(--s-4); max-width: 68ch; font-size: 18px; }
 .prose h2 { font-size: 28px; margin-top: var(--s-6); }
